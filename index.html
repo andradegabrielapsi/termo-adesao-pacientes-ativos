@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Termo de Adesão 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+</head><body><p style="font-family:sans-serif;text-align:center;padding:40px">Carregando o seu termo...</p>
+<script>
+// COLE ABAIXO, entre as aspas, o URL do app da Web (termina em /exec)
+var API = 'COLE_AQUI';
+var token = new URLSearchParams(location.search).get('t') || '';
+
+fetch(API + '?t=' + encodeURIComponent(token), {credentials:'omit'})
+  .then(function(r){ return r.text(); })
+  .then(function(html){
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    if (!doc.querySelector('main')) throw new Error();
+    doc.querySelectorAll('script').forEach(function(x){ x.remove(); });
+    doc.querySelectorAll('style').forEach(function(x){ document.head.appendChild(x); });
+    document.body.innerHTML = doc.body.innerHTML;
+    ligar();
+  })
+  .catch(function(){ document.body.textContent = 'Não foi possível carregar. Atualize a página ou avise a sua psicóloga.'; });
+
+function ligar(){
+  var f = document.getElementById('f');
+  if (!f) return;
+  var m = document.getElementById('msg'), b = f.querySelector('button'), d = document.getElementById('dia');
+  f.addEventListener('change', function(){
+    f.querySelectorAll('.op').forEach(function(o){ o.classList.toggle('sel', o.querySelector('input').checked); });
+    var flex = f.plano.value === 'Flexível';
+    d.style.display = flex ? 'none' : '';
+    f.venc.required = !flex;
+  });
+  f.addEventListener('submit', function(e){
+    e.preventDefault(); b.disabled = true; m.textContent = 'Registrando...';
+    fetch(API, {method:'POST', credentials:'omit', body:JSON.stringify(Object.fromEntries(new FormData(f)))})
+      .then(function(r){ return r.json(); })
+      .then(function(r){ m.textContent = r.msg; if (r.ok) b.style.display = 'none'; else b.disabled = false; })
+      .catch(function(){ m.textContent = 'Sem resposta. Atualize a página para ver se o aceite foi registrado.'; b.disabled = false; });
+  });
+}
+</script></body></html>
