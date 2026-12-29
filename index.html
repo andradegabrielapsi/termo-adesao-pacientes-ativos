@@ -7,7 +7,7 @@
 </head><body><p style="font-family:sans-serif;text-align:center;padding:40px">Carregando o seu termo...</p>
 <script>
 // COLE ABAIXO, entre as aspas, o URL do app da Web (termina em /exec)
-var API = 'COLE_AQUI';
+var API = 'https://script.google.com/macros/s/AKfycbzcZ_IWvFumeW-tx-Abbqy3Sy04tDP97JSVCLBoWAYWoZWmChqZe9a3Srt2kARp5uKILw/exec';
 var token = new URLSearchParams(location.search).get('t') || '';
 
 fetch(API + '?t=' + encodeURIComponent(token), {credentials:'omit'})
