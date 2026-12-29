@@ -7,7 +7,7 @@
 </head><body><p style="font-family:sans-serif;text-align:center;padding:40px">Carregando o seu termo...</p>
 <script>
 // COLE ABAIXO, entre as aspas, o URL do app da Web (termina em /exec)
-var API = 'https://script.google.com/macros/s/AKfycbzcZ_IWvFumeW-tx-Abbqy3Sy04tDP97JSVCLBoWAYWoZWmChqZe9a3Srt2kARp5uKILw/exec';
+var API = 'COLE_AQUI';
 var token = new URLSearchParams(location.search).get('t') || '';
 
 fetch(API + '?t=' + encodeURIComponent(token), {credentials:'omit'})
@@ -36,7 +36,7 @@ function ligar(){
     e.preventDefault(); b.disabled = true; m.textContent = 'Registrando...';
     fetch(API, {method:'POST', credentials:'omit', body:JSON.stringify(Object.fromEntries(new FormData(f)))})
       .then(function(r){ return r.json(); })
-      .then(function(r){ m.textContent = r.msg; if (r.ok) b.style.display = 'none'; else b.disabled = false; })
+      .then(function(r){ if (r.ok) location.replace('sucesso.html' + (r.msg.indexOf('não pôde') > -1 ? '?email=falhou' : '')); else { m.textContent = r.msg; b.disabled = false; } })
       .catch(function(){ m.textContent = 'Sem resposta. Atualize a página para ver se o aceite foi registrado.'; b.disabled = false; });
   });
 }
